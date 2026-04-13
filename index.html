@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翔林土木技師事務所 | Xiang Lin Civil Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b35;
+  --navy-mid: #152848;
+  --navy-light: #1e3560;
+  --gold: #c9943a;
+  --gold-light: #e8b85a;
+  --white: #ffffff;
+  --off-white: #f7f5f0;
+  --gray-light: #e8e4dc;
+  --gray: #9a9488;
+  --text-mid: #4a4540;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Noto Sans TC',sans-serif; background:var(--navy); color:var(--white); overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:0 5vw; height:70px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(13,27,53,0.96); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,148,58,0.2);
+  transition:height 0.3s;
+}
+.nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.nav-logo svg { width:46px; height:46px; flex-shrink:0; }
+.nav-logo-text { display:flex; flex-direction:column; line-height:1.3; }
+.nav-logo-cn { font-family:'Noto Serif TC',serif; font-size:14px; font-weight:600; color:var(--white); letter-spacing:0.05em; }
+.nav-logo-en { font-family:'Barlow Condensed',sans-serif; font-size:9px; font-weight:400; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a { font-size:13px; color:rgba(255,255,255,0.7); text-decoration:none; letter-spacing:0.06em; transition:color 0.2s; }
+.nav-links a:hover { color:var(--gold); }
+.nav-cta { padding:7px 20px; border:1px solid var(--gold) !important; color:var(--gold) !important; transition:all 0.3s !important; }
+.nav-cta:hover { background:var(--gold) !important; color:var(--navy) !important; }
+
+/* HERO */
+#hero {
+  min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; padding-top:70px;
+  background-image: linear-gradient(rgba(201,148,58,0.04) 1px,transparent 1px), linear-gradient(90deg,rgba(201,148,58,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-left { padding:80px 5vw 80px 8vw; }
+.eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+.eyebrow-line { width:40px; height:1px; background:var(--gold); flex-shrink:0; }
+.eyebrow span { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); }
+.hero-en { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,3.6vw,52px); font-weight:300; font-style:italic; color:rgba(255,255,255,0.4); line-height:1.1; margin-bottom:4px; }
+.hero-cn { font-family:'Noto Serif TC',serif; font-size:clamp(38px,4.8vw,66px); font-weight:700; color:var(--white); line-height:1.0; margin-bottom:8px; }
+.hero-sub { font-family:'Noto Serif TC',serif; font-size:clamp(13px,1.5vw,20px); font-weight:300; color:var(--gold-light); letter-spacing:0.08em; margin-bottom:30px; }
+.hero-div { width:60px; height:2px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:26px; }
+.hero-desc { font-size:15px; line-height:1.9; color:rgba(255,255,255,0.62); max-width:440px; margin-bottom:40px; font-weight:300; }
+.hero-stats { display:flex; gap:40px; margin-bottom:40px; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:700; color:var(--gold); line-height:1; }
+.stat-num sup { font-size:18px; vertical-align:top; margin-top:6px; display:inline-block; }
+.stat-label { font-size:11px; color:rgba(255,255,255,0.45); letter-spacing:0.05em; margin-top:4px; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.btn-primary { padding:13px 28px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); font-size:13px; font-weight:700; letter-spacing:0.08em; text-decoration:none; display:inline-block; transition:opacity 0.3s; }
+.btn-primary:hover { opacity:0.85; }
+.btn-outline { padding:12px 28px; border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.8); font-size:13px; letter-spacing:0.08em; text-decoration:none; display:inline-block; transition:all 0.3s; }
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+.hero-right { position:relative; height:100vh; overflow:hidden; }
+.hero-img { position:absolute; inset:0; }
+.hero-img img { width:100%; height:100%; object-fit:cover; object-position:center top; filter:brightness(0.68) contrast(1.1); }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg,var(--navy) 0%,rgba(13,27,53,0.2) 55%,transparent 100%); }
+.hero-card { position:absolute; bottom:36px; right:36px; border:1px solid rgba(201,148,58,0.45); padding:20px 26px; background:rgba(13,27,53,0.9); backdrop-filter:blur(8px); }
+.hero-name { font-family:'Noto Serif TC',serif; font-size:19px; font-weight:600; color:var(--white); letter-spacing:0.1em; }
+.hero-badge { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-top:3px; }
+.hero-lic { margin-top:10px; padding-top:10px; border-top:1px solid rgba(201,148,58,0.2); font-size:11px; color:rgba(255,255,255,0.48); }
+
+/* SECTIONS COMMON */
+.sec { padding:96px 8vw; }
+.sec-hd { text-align:center; margin-bottom:58px; }
+.sec-eye { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block; }
+.sec-en { font-family:'Cormorant Garamond',serif; font-size:clamp(24px,2.6vw,38px); font-weight:300; font-style:italic; line-height:1; margin-bottom:2px; }
+.sec-cn { font-family:'Noto Serif TC',serif; font-size:clamp(22px,2.4vw,36px); font-weight:700; letter-spacing:0.02em; }
+.sec-line { width:48px; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); margin:14px auto 0; }
+.on-dark .sec-en { color:rgba(255,255,255,0.25); }
+.on-dark .sec-cn { color:var(--white); }
+.on-light .sec-en { color:rgba(13,27,53,0.18); }
+.on-light .sec-cn { color:var(--navy); }
+
+/* PROFILE */
+#profile { background:var(--off-white); padding:0; }
+#profile .top-bar { height:3px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+#profile .inner { padding:80px 8vw; }
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.pillar { background:white; border:1px solid var(--gray-light); padding:44px 34px; position:relative; overflow:hidden; transition:transform 0.4s; }
+.pillar::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gold); transform:scaleX(0); transition:transform 0.4s; transform-origin:left; }
+.pillar:hover::before { transform:scaleX(1); }
+.pillar:hover { transform:translateY(-5px); }
+.pillar-bg { font-family:'Cormorant Garamond',serif; font-size:80px; font-weight:700; font-style:italic; color:rgba(201,148,58,0.07); position:absolute; top:-8px; right:14px; line-height:1; pointer-events:none; }
+.pillar-icon { width:54px; height:54px; border:1.5px solid rgba(201,148,58,0.5); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+.pillar-icon svg { width:24px; height:24px; }
+.pillar-en { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:0.25em; color:var(--gold); text-transform:uppercase; margin-bottom:5px; text-align:center; }
+.pillar-cn { font-family:'Noto Serif TC',serif; font-size:19px; font-weight:700; color:var(--navy); margin-bottom:16px; text-align:center; letter-spacing:0.04em; }
+.pil-list { list-style:none; }
+.pil-list li { font-size:13px; color:var(--text-mid); line-height:1.9; padding-left:14px; position:relative; }
+.pil-list li::before { content:'—'; position:absolute; left:0; color:var(--gold); font-size:10px; }
+.pil-list strong { color:var(--navy); font-weight:600; }
+
+/* SERVICES */
+#services { background:var(--navy); }
+.svcs { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.svc { background:var(--navy-mid); border:1px solid rgba(201,148,58,0.1); padding:48px 34px 42px; position:relative; overflow:hidden; transition:all 0.4s; }
+.svc:hover { border-color:rgba(201,148,58,0.4); transform:translateY(-4px); }
+.svc-num { font-family:'Cormorant Garamond',serif; font-size:86px; font-weight:700; color:rgba(201,148,58,0.07); position:absolute; top:12px; right:18px; line-height:1; }
+.svc-ten { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:0.25em; color:var(--gold); text-transform:uppercase; margin-bottom:5px; }
+.svc-tcn { font-family:'Noto Serif TC',serif; font-size:21px; font-weight:700; color:var(--white); margin-bottom:5px; letter-spacing:0.04em; }
+.svc-tdesc { font-size:12px; color:var(--gold-light); margin-bottom:24px; font-style:italic; }
+.svc-div { width:30px; height:1px; background:rgba(201,148,58,0.4); margin-bottom:24px; }
+.svc-items { list-style:none; }
+.svc-item { display:flex; align-items:flex-start; gap:12px; margin-bottom:18px; }
+.svc-ico { width:30px; height:30px; border:1px solid rgba(201,148,58,0.3); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.svc-ico svg { width:14px; height:14px; color:var(--gold); }
+.svc-item h4 { font-family:'Noto Serif TC',serif; font-size:14px; font-weight:600; color:var(--white); margin-bottom:3px; }
+.svc-item p { font-size:12px; color:rgba(255,255,255,0.42); line-height:1.65; }
+
+/* ACHIEVEMENTS */
+#achievements { background:linear-gradient(135deg,var(--navy-light),var(--navy)); }
+.ach { display:grid; grid-template-columns:1fr 2fr; gap:68px; align-items:start; }
+.bignum { font-family:'Cormorant Garamond',serif; font-size:90px; font-weight:700; color:var(--gold); line-height:0.9; }
+.bigunit { font-family:'Noto Serif TC',serif; font-size:30px; font-weight:300; color:var(--gold-light); }
+.biglabel { font-size:13px; color:rgba(255,255,255,0.45); letter-spacing:0.1em; margin-top:10px; margin-bottom:36px; }
+.awds { list-style:none; }
+.awd { display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-bottom:1px solid rgba(201,148,58,0.1); }
+.awd-badge { width:42px; height:42px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); display:flex; align-items:center; justify-content:center; flex-shrink:0; clip-path:polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%); font-family:'Barlow Condensed',sans-serif; font-size:8px; font-weight:700; color:var(--navy); text-align:center; letter-spacing:0.04em; line-height:1.3; }
+.awd-name { font-family:'Noto Serif TC',serif; font-size:13px; font-weight:600; color:var(--gold-light); margin-bottom:2px; }
+.awd-proj { font-size:12px; color:rgba(255,255,255,0.45); line-height:1.5; }
+.projs { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.proj { background:rgba(255,255,255,0.04); border:1px solid rgba(201,148,58,0.08); padding:26px; position:relative; overflow:hidden; transition:all 0.3s; }
+.proj::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--gold); transform:scaleY(0); transition:transform 0.3s; transform-origin:bottom; }
+.proj:hover::before { transform:scaleY(1); }
+.proj:hover { background:rgba(255,255,255,0.07); }
+.proj-bgt { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--gold); line-height:1; margin-bottom:7px; }
+.proj-name { font-family:'Noto Serif TC',serif; font-size:13.5px; font-weight:600; color:var(--white); margin-bottom:5px; line-height:1.4; }
+.proj-desc { font-size:11.5px; color:rgba(255,255,255,0.38); line-height:1.6; }
+
+/* ADVANTAGES */
+#advantages { background:var(--off-white); }
+.advs { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; }
+.adv { background:white; border:1px solid var(--gray-light); padding:34px 22px; text-align:center; transition:all 0.4s; }
+.adv:hover { background:var(--navy); border-color:var(--navy); transform:translateY(-7px); }
+.adv-num { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:700; font-style:italic; color:rgba(201,148,58,0.1); line-height:1; }
+.adv:hover .adv-num { color:rgba(201,148,58,0.14); }
+.adv-ico { width:48px; height:48px; border:1px solid rgba(201,148,58,0.4); display:flex; align-items:center; justify-content:center; margin:-4px auto 12px; }
+.adv:hover .adv-ico { background:rgba(201,148,58,0.1); border-color:var(--gold); }
+.adv-ico svg { width:20px; height:20px; color:var(--gold); }
+.adv-cn { font-family:'Noto Serif TC',serif; font-size:15px; font-weight:700; color:var(--navy); margin-bottom:9px; letter-spacing:0.05em; }
+.adv:hover .adv-cn { color:var(--white); }
+.adv-desc { font-size:11.5px; color:var(--gray); line-height:1.7; }
+.adv:hover .adv-desc { color:rgba(255,255,255,0.48); }
+
+/* CONTACT */
+#contact { background:var(--navy); }
+#contact .top-bar { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:68px; align-items:start; }
+.ct-title { font-family:'Noto Serif TC',serif; font-size:24px; font-weight:700; color:var(--white); line-height:1.5; margin-bottom:16px; }
+.ct-desc { font-size:14px; color:rgba(255,255,255,0.5); line-height:1.9; margin-bottom:32px; }
+.ct-list { list-style:none; }
+.ct-item { display:flex; align-items:flex-start; gap:16px; padding:16px 0; border-bottom:1px solid rgba(201,148,58,0.1); }
+.ct-ico { width:38px; height:38px; border:1px solid rgba(201,148,58,0.3); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.ct-ico svg { width:16px; height:16px; color:var(--gold); }
+.ct-lbl { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:3px; }
+.ct-val { font-size:14px; color:var(--white); }
+.ct-val a { color:var(--white); text-decoration:none; }
+.ct-val a:hover { color:var(--gold); }
+.process { background:rgba(255,255,255,0.03); border:1px solid rgba(201,148,58,0.12); padding:34px; }
+.proc-title { font-family:'Noto Serif TC',serif; font-size:14px; font-weight:600; color:var(--gold); letter-spacing:0.08em; margin-bottom:22px; padding-bottom:12px; border-bottom:1px solid rgba(201,148,58,0.15); }
+.proc-list { list-style:none; }
+.proc-step { display:flex; align-items:flex-start; gap:16px; margin-bottom:20px; }
+.proc-n { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:rgba(201,148,58,0.32); line-height:1; flex-shrink:0; width:28px; }
+.proc-step h4 { font-family:'Noto Serif TC',serif; font-size:14px; font-weight:600; color:var(--white); margin-bottom:3px; }
+.proc-step p { font-size:12px; color:rgba(255,255,255,0.38); line-height:1.6; }
+
+/* FOOTER */
+footer { background:rgba(0,0,0,0.4); border-top:1px solid rgba(201,148,58,0.1); padding:26px 8vw; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.ft-l { font-family:'Noto Serif TC',serif; font-size:12px; color:rgba(255,255,255,0.3); }
+.ft-r { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:0.2em; color:rgba(201,148,58,0.35); text-transform:uppercase; }
+
+@media(max-width:900px){
+  #hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:100px 6vw 60px; }
+  .pillars, .svcs { grid-template-columns:1fr; }
+  .advs { grid-template-columns:repeat(2,1fr); }
+  .ach, .contact-grid { grid-template-columns:1fr; gap:40px; }
+  .projs { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0.5" y="0.5" width="45" height="45" rx="2" fill="#0d1b35" stroke="#c9943a" stroke-width="0.8"/>
+      <line x1="0" y1="15.5" x2="46" y2="15.5" stroke="#c9943a" stroke-width="0.3" opacity="0.3"/>
+      <line x1="0" y1="31" x2="46" y2="31" stroke="#c9943a" stroke-width="0.3" opacity="0.3"/>
+      <line x1="15.5" y1="0" x2="15.5" y2="46" stroke="#c9943a" stroke-width="0.3" opacity="0.3"/>
+      <line x1="31" y1="0" x2="31" y2="46" stroke="#c9943a" stroke-width="0.3" opacity="0.3"/>
+      <!-- Left building -->
+      <rect x="6" y="23" width="9" height="17" fill="none" stroke="#c9943a" stroke-width="1.1"/>
+      <rect x="8.5" y="26" width="4" height="4" fill="#c9943a" opacity="0.45"/>
+      <rect x="8.5" y="33" width="4" height="7" fill="#c9943a" opacity="0.22"/>
+      <!-- Center tall building -->
+      <rect x="19" y="13" width="8" height="27" fill="none" stroke="#c9943a" stroke-width="1.3"/>
+      <rect x="21" y="16" width="4" height="4" fill="#c9943a" opacity="0.58"/>
+      <rect x="21" y="23" width="4" height="4" fill="#c9943a" opacity="0.38"/>
+      <rect x="21" y="30" width="4" height="4" fill="#c9943a" opacity="0.22"/>
+      <!-- Right building -->
+      <rect x="31" y="19" width="9" height="21" fill="none" stroke="#c9943a" stroke-width="1.1"/>
+      <rect x="33.5" y="22" width="4" height="4" fill="#c9943a" opacity="0.45"/>
+      <rect x="33.5" y="29" width="4" height="4" fill="#c9943a" opacity="0.22"/>
+      <!-- Ground -->
+      <line x1="4" y1="40" x2="42" y2="40" stroke="#c9943a" stroke-width="1.4"/>
+      <!-- Crown -->
+      <polyline points="19,13 23,7 27,13" fill="none" stroke="#e8b85a" stroke-width="1.3"/>
+      <circle cx="23" cy="6.5" r="1.4" fill="#e8b85a"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-cn">翔林土木技師事務所</span>
+      <span class="nav-logo-en">Xiang Lin Civil Engineering</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#profile">關於我們</a></li>
+    <li><a href="#services">服務項目</a></li>
+    <li><a href="#achievements">榮耀實績</a></li>
+    <li><a href="#advantages">五大優勢</a></li>
+    <li><a href="#contact" class="nav-cta">立即諮詢</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Professional Civil Engineering · Est. Taipei</span>
+    </div>
+    <div class="hero-en">Your Engineering Partner</div>
+    <div class="hero-cn">翔林土木<br>技師事務所</div>
+    <div class="hero-sub">Xiang Lin Civil Engineering Technician Office</div>
+    <div class="hero-div"></div>
+    <p class="hero-desc">兼具產業實務、政府行政與學術研究的三維視角，為建設開發、營造施工與一般民眾提供精確的土木結構專業服務，協助您贏在工程起跑點。</p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">16<sup>+</sup></div>
+        <div class="stat-label">年土木結構資歷</div>
+      </div>
+      <div>
+        <div class="stat-num">50<sup>億</sup></div>
+        <div class="stat-label">累積協助得標總金額</div>
+      </div>
+      <div>
+        <div class="stat-num">300<sup>+</sup></div>
+        <div class="stat-label">耐震能力評估棟數</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">查看服務項目</a>
+      <a href="#contact" class="btn-outline">預約諮詢</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img">
+      <img src="Gemini_Generated_Image_n0epdkn0epdkn0ep.png" alt="林德威技師" onerror="this.parentElement.style.background='linear-gradient(160deg,#1e3560,#0d1b35)'">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-name">林德威 Dave Lin</div>
+      <div class="hero-badge">P.E. · Principal Engineer</div>
+      <div class="hero-lic">土木工程技師｜技證字第008457號</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROFILE ══ -->
+<section id="profile">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <div class="sec-hd on-light">
+      <span class="sec-eye">Why Choose Us</span>
+      <div class="sec-en">Three-Dimensional Expertise</div>
+      <div class="sec-cn">產官學三維經歷</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-bg">産</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M3 21h18M9 21V9l3-6 3 6v12M9 12h6M5 21V12H3l9-9 9 9h-2v9"/></svg>
+        </div>
+        <div class="pillar-en">Practical · 產業</div>
+        <div class="pillar-cn">業界實務</div>
+        <ul class="pil-list">
+          <li>寶島陽光再生能源股份有限公司 技術服務部主管</li>
+          <li>林同棪工程顧問 (T.Y. Lin) 專案經理</li>
+          <li>大型太陽能案場全生命週期技術主持</li>
+          <li>國際工程外派新加坡、馬來西亞</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-bg">官</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M3 21h18M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>
+        </div>
+        <div class="pillar-en">Official · 官方</div>
+        <div class="pillar-cn">公職歷練</div>
+        <ul class="pil-list">
+          <li>新北市政府工務局 工程員</li>
+          <li>台北市政府都市發展局 技士</li>
+          <li>施工中建築工地管理及爭議處理</li>
+          <li>主責山坡地災害搶災工程與安全巡檢</li>
+          <li>深諳政府行政流程與法規解讀</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-bg">學</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="pillar-en">Academic · 學術</div>
+        <div class="pillar-cn">學術研究</div>
+        <ul class="pil-list">
+          <li>國立台灣大學 土木工程研究所 結構組 <strong>碩士</strong></li>
+          <li>國立台灣大學 土木工程系 <strong>學士</strong></li>
+          <li>新北市土木技師公會 結構委員會 <strong>主任委員</strong></li>
+          <li>台北市土木技師公會 山坡地委員會 <strong>副主任委員</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="sec">
+  <div class="sec-hd on-dark">
+    <span class="sec-eye">Service Categories</span>
+    <div class="sec-en">Professional Services</div>
+    <div class="sec-cn">專業服務項目</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="svcs">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-ten">For Contractors</div>
+      <div class="svc-tcn">營造廠商</div>
+      <div class="svc-tdesc">協助廠商精準備標、安全施工、贏得業主信任</div>
+      <div class="svc-div"></div>
+      <ul class="svc-items">
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+          <div><h4>服務計畫書撰寫</h4><p>整合工序、資源、機具調度，提升投標競爭力的專業技術內容</p></div>
+        </li>
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+          <div><h4>結構計算書</h4><p>模板支撐計算、開挖穩定分析、嚴謹工程受力計算書</p></div>
+        </li>
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+          <div><h4>現況鑑定與施前記錄</h4><p>工程開工前鄰房現狀精確紀錄，預防爭議、保護廠商權益</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-ten">For Developers</div>
+      <div class="svc-tcn">建設開發公司</div>
+      <div class="svc-tdesc">從法規解讀到結構安全，協助專案順利推進</div>
+      <div class="svc-div"></div>
+      <ul class="svc-items">
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><h4>耐震評估服務</h4><p>初步篩選（R值/ID值）→ 詳細評估 → 結構補強方案，全程陪跑</p></div>
+        </li>
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <div><h4>結構審查委託</h4><p>憑藉公會結構委員會主委資歷，提供最具公信力的結構外審服務</p></div>
+        </li>
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg></div>
+          <div><h4>山坡地與水土保持諮詢</h4><p>山坡地開發法規協調、水土保持計畫書審查協助</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-ten">For the Public</div>
+      <div class="svc-tcn">一般民眾</div>
+      <div class="svc-tdesc">讓您的居住安全有專業技師守護</div>
+      <div class="svc-div"></div>
+      <ul class="svc-items">
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div><h4>專業結構安全諮詢</h4><p>裂縫、傾斜、海砂屋、結構變更——以淺顯語言解釋專業問題</p></div>
+        </li>
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></div>
+          <div><h4>安全鑑定報告</h4><p>現況鑑定、漏水鑑定、高氯離子（海砂屋）精確檢測與報告</p></div>
+        </li>
+        <li class="svc-item">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><h4>耐震能力評估及老宅延壽</h4><p>建築物耐震能力初步評估、詳細評估，並提供結構補強之老宅延壽服務</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACHIEVEMENTS ══ -->
+<section id="achievements" class="sec">
+  <div class="sec-hd on-dark">
+    <span class="sec-eye">Track Record</span>
+    <div class="sec-en">Awards &amp; Projects</div>
+    <div class="sec-cn">榮耀實績</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="ach">
+    <div>
+      <div>
+        <div class="bignum">50<span class="bigunit">億+</span></div>
+        <div class="biglabel">累積協助中大型公共工程得標金額</div>
+      </div>
+      <ul class="awds">
+        <li class="awd">
+          <div class="awd-badge">第19屆<br>金質</div>
+          <div><div class="awd-name">行政院公共工程金質獎</div><div class="awd-proj">新北市烏來覽勝大橋改建工程</div></div>
+        </li>
+        <li class="awd">
+          <div class="awd-badge">第22屆<br>金質</div>
+          <div><div class="awd-name">行政院公共工程金質獎</div><div class="awd-proj">桃園中壢中原營區區段徵收工程</div></div>
+        </li>
+        <li class="awd">
+          <div class="awd-badge">金安<br>獎</div>
+          <div><div class="awd-name">公共工程金安獎</div><div class="awd-proj">台9線花東縱谷公路安全景觀大道計畫</div></div>
+        </li>
+      </ul>
+    </div>
+    <div class="projs">
+      <div class="proj"><div class="proj-bgt">20.2億</div><div class="proj-name">金門縣烏坵鄉碼頭興建工程</div><div class="proj-desc">離岸構造物受力分析與施工風險控管</div></div>
+      <div class="proj"><div class="proj-bgt">14.2億</div><div class="proj-name">臺東太平營區新建工程</div><div class="proj-desc">土方平衡優化、排水系統與水保規劃</div></div>
+      <div class="proj"><div class="proj-bgt">8.1億</div><div class="proj-name">空軍知本新建工程</div><div class="proj-desc">高安全等級結構設計與特殊工程管理</div></div>
+      <div class="proj"><div class="proj-bgt">7.6億</div><div class="proj-name">臺東機場空側道面改善</div><div class="proj-desc">機場跑道剛性路面計算與精準排程規劃</div></div>
+      <div class="proj"><div class="proj-bgt">4.1億</div><div class="proj-name">台南三爺溪萬代橋改建</div><div class="proj-desc">兼顧通洪斷面之橋墩下部結構優化設計</div></div>
+      <div class="proj"><div class="proj-bgt">太陽能電廠</div><div class="proj-name">太陽能電廠建置</div><div class="proj-desc">鹽灘地20MW、農科10MW、校園1.3MW，水面、地面、屋頂型全涵蓋</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ADVANTAGES ══ -->
+<section id="advantages" class="sec">
+  <div class="sec-hd on-light">
+    <span class="sec-eye">Our Strengths</span>
+    <div class="sec-en">Five Key Advantages</div>
+    <div class="sec-cn">選擇翔林的五大優勢</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="advs">
+    <div class="adv">
+      <div class="adv-num">01</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <div class="adv-cn">跨界資歷</div>
+      <div class="adv-desc">具備「產、官、學」三方資歷，深諳審查標準，提供全方位視角</div>
+    </div>
+    <div class="adv">
+      <div class="adv-num">02</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M9 21V9l3-6 3 6v12M9 12h6"/></svg></div>
+      <div class="adv-cn">結構專家</div>
+      <div class="adv-desc">台大結構碩士，現任結構委員會主委，技術權威無可取代</div>
+    </div>
+    <div class="adv">
+      <div class="adv-num">03</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div class="adv-cn">實戰標力</div>
+      <div class="adv-desc">擁有50億規模之標案成功經驗，協助業主贏在起跑點</div>
+    </div>
+    <div class="adv">
+      <div class="adv-num">04</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+      <div class="adv-cn">細緻分析</div>
+      <div class="adv-desc">從開挖到結構計算，提供全生命週期的精確技術數據支撐</div>
+    </div>
+    <div class="adv">
+      <div class="adv-num">05</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg></div>
+      <div class="adv-cn">高效溝通</div>
+      <div class="adv-desc">豐富的政府部門協調與社區爭議處理經驗，溝通無障礙</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="top-bar"></div>
+  <div class="sec">
+    <div class="sec-hd on-dark">
+      <span class="sec-eye">Get in Touch</span>
+      <div class="sec-en">Contact Us</div>
+      <div class="sec-cn">聯絡翔林</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="ct-title">您的工程策略夥伴<br>隨時準備為您服務</div>
+        <p class="ct-desc">無論是備標前的技術諮詢、施工中的結構疑問，或是居家安全的鑑定需求，翔林土木技師事務所提供迅速、專業、可信賴的技術服務。</p>
+        <ul class="ct-list">
+          <li class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="ct-lbl">Mobile</div><div class="ct-val"><a href="tel:0922960848">0922-960-848</a></div></div>
+          </li>
+          <li class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="ct-lbl">Email</div><div class="ct-val"><a href="/cdn-cgi/l/email-protection#1c787d6a75782d2e2f2d5c7b717d7570327f7371"><span class="__cf_email__" data-cfemail="7e1a1f08171a4f4c4d4f3e19131f1712501d1113">[email&#160;protected]</span></a></div></div>
+          </li>
+          <li class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+            <div><div class="ct-lbl">Line ID</div><div class="ct-val">davidlin1231</div></div>
+          </li>
+          <li class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="ct-lbl">Address</div><div class="ct-val" style="font-size:13px;">台北市大同區延平北路一段108號7樓之二</div></div>
+          </li>
+        </ul>
+      </div>
+      <div class="process">
+        <div class="proc-title">▸ 服務流程 Service Flow</div>
+        <ul class="proc-list">
+          <li class="proc-step">
+            <div class="proc-n">01</div>
+            <div><h4>初步需求諮詢</h4><p>透過電話、Email或Line說明您的工程課題，由技師親自評估可行性</p></div>
+          </li>
+          <li class="proc-step">
+            <div class="proc-n">02</div>
+            <div><h4>現場勘查（視需求）</h4><p>派員赴現場勘查，掌握第一手工程資訊，確保分析精準</p></div>
+          </li>
+          <li class="proc-step">
+            <div class="proc-n">03</div>
+            <div><h4>技術分析與報告產出</h4><p>進行結構計算、鑑定分析或計畫書撰寫，提供完整專業文件</p></div>
+          </li>
+          <li class="proc-step">
+            <div class="proc-n">04</div>
+            <div><h4>後續追蹤與技術支援</h4><p>報告交付後持續提供技術解說與政府機關溝通協助</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-l">© 2025 翔林土木技師事務所｜統編 93158693</div>
+  <div class="ft-r">Xiang Lin Civil Engineering Technician Office · Taipei, Taiwan</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts
